@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0D47A1" />
+  <title>Calopsita Land</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦜</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <div id="ui-overlay">
+
+    <!-- HUD (visível durante o jogo) -->
+    <div id="hud" class="hidden">
+      <div id="hud-top-left">
+        <div id="hud-lives"></div>
+        <div id="hud-coins"><span class="hud-icon">🌶</span><span id="hud-coins-count">×00</span></div>
+      </div>
+      <div id="hud-top-center">
+        <div id="hud-title">CALOPSITA LAND</div>
+        <div id="hud-stage">FASE 1-1</div>
+      </div>
+      <div id="hud-top-right">
+        <div id="hud-score-label">PONTOS</div>
+        <div id="hud-score">000000</div>
+        <div id="hud-timer-label">TEMPO</div>
+        <div id="hud-timer">300</div>
+      </div>
+      <div id="hud-bottom">
+        <div id="hud-powerup" class="hidden"></div>
+      </div>
+    </div>
+
+    <!-- Tela de Título -->
+    <div id="screen-title">
+      <div class="star-particles" id="star-container"></div>
+      <div id="title-content">
+        <div id="title-bird">🦜</div>
+        <h1 id="title-logo">CALOPSITA<br/>LAND</h1>
+        <p id="title-sub">Uma aventura cheia de penas e pimentas!</p>
+        <button id="btn-play" class="nintendo-btn">▶ JOGAR</button>
+        <button id="btn-howto" class="nintendo-btn secondary">? COMO JOGAR</button>
+      </div>
+    </div>
+
+    <!-- Tela Como Jogar -->
+    <div id="screen-howto" class="hidden">
+      <div class="modal-panel">
+        <h2 class="modal-title">COMO JOGAR</h2>
+        <div id="controls-grid">
+          <div class="control-item"><kbd>W A S D</kbd><span>Mover</span></div>
+          <div class="control-item"><kbd>ESPAÇO</kbd><span>Pular</span></div>
+          <div class="control-item"><kbd>SHIFT</kbd><span>Correr</span></div>
+          <div class="control-item"><kbd>MOUSE</kbd><span>Câmera</span></div>
+          <div class="control-item"><kbd>ESC</kbd><span>Pausar</span></div>
+        </div>
+        <div id="items-guide">
+          <span>🌶 Pimenta = +1</span>
+          <span>⭐ Estrela = Invencível</span>
+          <span>🪶 Pena = Pulo Duplo</span>
+          <span>🥭 Manga = +1 Vida</span>
+        </div>
+        <button id="btn-howto-back" class="nintendo-btn">← VOLTAR</button>
+      </div>
+    </div>
+
+    <!-- Menu de Pausa -->
+    <div id="screen-pause" class="hidden">
+      <div class="modal-panel">
+        <h2 class="modal-title">PAUSADO</h2>
+        <button id="btn-resume" class="nintendo-btn">▶ CONTINUAR</button>
+        <button id="btn-restart" class="nintendo-btn secondary">↺ REINICIAR</button>
+        <button id="btn-menu" class="nintendo-btn secondary">⌂ MENU</button>
+      </div>
+    </div>
+
+    <!-- Tela de Game Over -->
+    <div id="screen-gameover" class="hidden">
+      <div class="modal-panel gameover-panel">
+        <h2 id="gameover-title">GAME OVER</h2>
+        <div id="gameover-score-label">PONTUAÇÃO FINAL</div>
+        <div id="gameover-score">000000</div>
+        <button id="btn-gameover-restart" class="nintendo-btn">↺ TENTAR NOVAMENTE</button>
+        <button id="btn-gameover-menu" class="nintendo-btn secondary">⌂ MENU</button>
+      </div>
+    </div>
+
+    <!-- Tela de Vitória -->
+    <div id="screen-victory" class="hidden">
+      <div class="modal-panel victory-panel">
+        <div id="victory-bird">🎉</div>
+        <h2 id="victory-title">VOCÊ VENCEU!</h2>
+        <div id="victory-score-label">PONTUAÇÃO</div>
+        <div id="victory-score">000000</div>
+        <button id="btn-victory-restart" class="nintendo-btn">▶ JOGAR NOVAMENTE</button>
+        <button id="btn-victory-menu" class="nintendo-btn secondary">⌂ MENU</button>
+      </div>
+    </div>
+
+    <!-- Debug overlay -->
+    <div id="debug-overlay" class="hidden">
+      <div id="debug-fps">FPS: --</div>
+      <div id="debug-state">STATE: --</div>
+      <div id="debug-pos">POS: --</div>
+    </div>
+
+    <!-- Notificações flutuantes (geradas dinamicamente) -->
+    <div id="notifications"></div>
+
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
